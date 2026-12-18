@@ -1,0 +1,255 @@
+:root {
+  color-scheme: light;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  color: #233b50;
+  background: #f2f7fb;
+  line-height: 1.7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+header {
+  padding: 24px max(24px, calc((100% - 1200px) / 2));
+  background: #fff;
+  border-bottom: 1px solid #d9e6ef;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.65rem;
+  letter-spacing: 0.08em;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+  grid-template-areas:
+    "notice notice"
+    "entry summary"
+    "entry list";
+  gap: 24px;
+  align-items: start;
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.notice {
+  grid-area: notice;
+  margin: 0;
+  padding: 14px 20px;
+  border-left: 4px solid #8bb9da;
+  border-radius: 6px;
+  background: #e6f0f8;
+  color: #415d73;
+  font-size: 0.875rem;
+}
+
+section {
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid #d9e6ef;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgb(36 67 91 / 4%);
+}
+
+.entry-panel {
+  grid-area: entry;
+}
+
+.summary-panel {
+  grid-area: summary;
+}
+
+.list-panel {
+  grid-area: list;
+}
+
+h2 {
+  margin: 0 0 20px;
+  font-size: 1.125rem;
+}
+
+#required-note {
+  margin: 0 0 24px;
+  color: #52697c;
+  font-size: 0.875rem;
+}
+
+form p {
+  margin: 0 0 24px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+input,
+select,
+button {
+  width: 100%;
+  min-height: 48px;
+  font: inherit;
+}
+
+input,
+select {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #aebfcd;
+  border-radius: 6px;
+  color: #233b50;
+  background: #fff;
+}
+
+input::placeholder {
+  color: #667b8b;
+}
+
+button {
+  padding: 13px 24px;
+  border: 1px solid #245e8a;
+  border-radius: 6px;
+  background: #2d6e9e;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #245a82;
+}
+
+button:active {
+  background: #1c4869;
+}
+
+button:disabled {
+  background: #e4ebf1;
+  border-color: #aebfcd;
+  color: #52697c;
+  cursor: not-allowed;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+.table-scroll:focus-visible {
+  outline: 3px solid #296b9e;
+  outline-offset: 3px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+dl > div {
+  padding: 18px 16px;
+  border: 1px solid #deebf4;
+  border-radius: 8px;
+  background: #f1f7fc;
+}
+
+dt {
+  color: #52697c;
+  font-size: 0.8125rem;
+}
+
+dd {
+  margin: 10px 0 0;
+  color: #245e8a;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 440px;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+caption {
+  margin-bottom: 14px;
+  color: #52697c;
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 16px;
+  border-bottom: 1px solid #deE7ef;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+th {
+  background: #edf5fb;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+th:last-child,
+td:last-child {
+  text-align: right;
+}
+
+td[colspan] {
+  padding: 56px 16px;
+  color: #52697c;
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  dl {
+    grid-template-columns: 1fr;
+  }
+
+  dl > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "notice" "entry" "summary" "list";
+    gap: 20px;
+    padding: 24px 16px 40px;
+  }
+
+  header {
+    padding: 20px 16px;
+  }
+
+  section {
+    padding: 24px 20px;
+  }
+}
